@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Contato</title>
+  <link rel="stylesheet" href="/css/email.css">
+</head>
+<body>
+  <main class="container">
+    <h1>Contato</h1>
+
+    <% if (errors.send) { %>
+      <div class="alert alert-error"><%= errors.send.msg %></div>
+    <% } %>
+
+    <form action="/send" method="post" novalidate>
+      <label>Nome
+        <input type="text" name="name" value="<%= old.name ? old.name : '' %>">
+        <% if (errors.name) { %><div class="error"><%= errors.name.msg %></div><% } %>
+      </label>
+
+      <label>Email
+        <input type="email" name="email" value="<%= old.email ? old.email : '' %>">
+        <% if (errors.email) { %><div class="error"><%= errors.email.msg %></div><% } %>
+      </label>
+
+      <label>Telefone
+        <input type="text" name="phone" value="<%= old.phone ? old.phone : '' %>">
+        <% if (errors.phone) { %><div class="error"><%= errors.phone.msg %></div><% } %>
+      </label>
+
+      <label>Assunto
+        <input type="text" name="subject" value="<%= old.subject ? old.subject : '' %>">
+        <% if (errors.subject) { %><div class="error"><%= errors.subject.msg %></div><% } %>
+      </label>
+
+      <label>Mensagem
+        <textarea name="message" rows="6"><%= old.message ? old.message : '' %></textarea>
+        <% if (errors.message) { %><div class="error"><%= errors.message.msg %></div><% } %>
+      </label>
+
+      <button type="submit">Enviar</button>
+    </form>
+  </main>
+</body>
+</html>
